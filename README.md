@@ -4,7 +4,7 @@
 REPÓSITORIO [ACESSAR](https://github.com/doller1020/sistema-chamados-faculdade/).
 
 
-## 💻 RESUMO  
+## 💻 RESUMO   
 
 
 | TÓPICO | DESCRIÇÃO |
