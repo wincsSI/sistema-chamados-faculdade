@@ -3,86 +3,139 @@
 
 <head>
     <title>Meus Chamados</title>
-
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
 
-<a href="/logout">
-    <button>Sair</button>
-</a>
+    <div class="topo">
 
-<a href="/abrir_chamado">
-    <button>Abrir Chamado</button>
-</a>
+        <div class="logo">
+            Help Desk
+        </div>
 
-<br><br>
+        <div class="usuario-menu">
 
-<button onclick="history.back()">Voltar</button>
+            <button class="usuario-btn" onclick="toggleMenu()">
+                👤 {{ session["usuario"] }}
+            </button>
 
-<h2>Meus Chamados</h2>
+            <div id="menuUsuario" class="dropdown">
 
-<br>
+                <a href="/alterar_senha">
+                    🔒 Alterar Senha
+                </a>
 
-<!-- FILTRO -->
-<form method="GET" action="/meus_chamados">
+                <a href="/logout">
+                    🚪 Sair da Sessão
+                </a>
 
-    <label>Ordenar:</label>
+            </div>
 
-    <select name="ordem">
-        <option value="recente">Mais recentes</option>
-        <option value="antigo">Mais antigos</option>
-    </select>
+        </div>
 
-    <button type="submit">Aplicar</button>
+    </div>
 
-</form>
+    <a href="/abrir_chamado">
+        <button>Abrir Chamado</button>
+    </a>
 
-<br>
+    <br><br>
 
-<table border="1">
+    <button onclick="history.back()">Voltar</button>
 
-<tr>
-    <th>ID</th>
-    <th>Título</th>
-    <th>Descrição</th>
-    <th>Status</th>
-    <th>Nível</th>
-    <th>Técnico</th>
-    <th>Resposta Técnica</th>
-    <th>Data Abertura</th>
-    <th>Data Atendimento</th>
-    <th>Data Finalização</th>
-</tr>
+    <h2>Meus Chamados</h2>
 
-{% for chamado in chamados %}
-<tr>
+    <br>
 
-    <td>{{ chamado["id"] }}</td>
+    <!-- FILTRO -->
+    <form method="GET" action="/meus_chamados">
 
-    <td>{{ chamado["titulo"] or "" }}</td>
+        <label>Ordenar:</label>
 
-    <td>{{ chamado["descricao"] or "" }}</td>
+        <select name="ordem">
 
-    <td>{{ chamado["status"] or "" }}</td>
+            <option value="recente"
+                {% if request.args.get('ordem') != 'antigo' %}
+                selected
+                {% endif %}>
+                Mais recentes
+            </option>
 
-    <td>{{ chamado["nivel"] or "" }}</td>
+            <option value="antigo"
+                {% if request.args.get('ordem') == 'antigo' %}
+                selected
+                {% endif %}>
+                Mais antigos
+            </option>
 
-    <td>{{ chamado["tecnico_responsavel"] or "" }}</td>
+        </select>
 
-    <td>{{ chamado["resposta_tecnica"] or "" }}</td>
+        <button type="submit">Aplicar</button>
 
-    <td>{{ chamado["data_abertura"] or "" }}</td>
+    </form>
 
-    <td>{{ chamado["data_atendimento"] or "" }}</td>
+    <br>
 
-    <td>{{ chamado["data_finalizacao"] or "" }}</td>
+    <table border="1">
 
-</tr>
-{% endfor %}
+        <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Descrição</th>
+            <th>Status</th>
+            <th>Nível</th>
+            <th>Técnico</th>
+            <th>Resposta Técnica</th>
+            <th>Data Abertura</th>
+            <th>Data Atendimento</th>
+            <th>Data Finalização</th>
+        </tr>
 
-</table>
+        {% for chamado in chamados %}
+        <tr>
+
+            <td>{{ chamado["id"] }}</td>
+
+            <td>{{ chamado["titulo"] or "" }}</td>
+
+            <td>{{ chamado["descricao"] or "" }}</td>
+
+            <td>{{ chamado["status"] or "" }}</td>
+
+            <td>{{ chamado["nivel"] or "" }}</td>
+
+            <td>{{ chamado["tecnico_responsavel"] or "" }}</td>
+
+            <td>{{ chamado["resposta_tecnica"] or "" }}</td>
+
+            <td>{{ chamado["data_abertura"] or "" }}</td>
+
+            <td>{{ chamado["data_atendimento"] or "" }}</td>
+
+            <td>{{ chamado["data_finalizacao"] or "" }}</td>
+
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <script>
+
+        function toggleMenu() {
+            document.getElementById("menuUsuario").classList.toggle("show");
+        }
+
+        window.addEventListener("pageshow", function(event) {
+
+            if (event.persisted) {
+                window.location.reload();
+            }
+
+        });
+
+    </script>
 
 </body>
+
 </html>

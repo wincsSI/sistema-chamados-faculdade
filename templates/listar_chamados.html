@@ -3,96 +3,149 @@
 
 <head>
     <title>Chamados</title>
-
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
 
-<a href="/logout">
-    <button>Sair</button>
-</a>
+    <div class="topo">
 
-<button onclick="history.back()">Voltar</button>
+        <div class="logo">
+            Help Desk
+        </div>
 
-<h2>Chamados</h2>
+        <div class="usuario-menu">
 
-<a href="/abrir_chamado">
-    <button>Abrir novo chamado</button>
-</a>
+            <button class="usuario-btn" onclick="toggleMenu()">
+                👤 {{ session["usuario"] }}
+            </button>
 
-<a href="/meus_chamados">
-    <button>Meus Chamados</button>
-</a>
+            <div id="menuUsuario" class="dropdown">
 
-<br><br>
+                <a href="/alterar_senha">
+                    🔒 Alterar Senha
+                </a>
 
-<!-- FILTRO ORDEM -->
-<form method="GET" action="/chamados">
+                <a href="/logout">
+                    🚪 Sair da Sessão
+                </a>
 
-    <label>Ordenar:</label>
+            </div>
 
-    <select name="ordem">
-        <option value="recente">Mais recentes</option>
-        <option value="antigo">Mais antigos</option>
-    </select>
+        </div>
 
-    <button type="submit">Aplicar</button>
+    </div>
 
-</form>
+    <button onclick="history.back()">Voltar</button>
 
-<br>
+    <h2>Chamados</h2>
 
-<table border="1">
+    <a href="/abrir_chamado">
+        <button>Abrir novo chamado</button>
+    </a>
 
-<tr>
-    <th>ID</th>
-    <th>Título</th>
-    <th>Descrição</th>
-    <th>Usuário</th>
-    <th>Status</th>
-    <th>Nível</th>
-    <th>Data Abertura</th>
-    <th>Técnico</th>
-    <th>Ação</th>
-    <th>Excluir</th>
-</tr>
+    <a href="/meus_chamados">
+        <button>Meus Chamados</button>
+    </a>
 
-{% for c in chamados %}
-<tr>
+    <br><br>
 
-<td>{{ c["id"] }}</td>
+    <!-- FILTRO ORDEM -->
+    <form method="GET" action="/chamados">
 
-<td>{{ c["titulo"] or "" }}</td>
+        <label>Ordenar:</label>
 
-<td>{{ c["descricao"] or "" }}</td>
+        <select name="ordem">
 
-<td>{{ c["usuario"] or "" }}</td>
+            <option value="recente"
+                {% if request.args.get('ordem') != 'antigo' %}
+                selected
+                {% endif %}>
+                Mais recentes
+            </option>
 
-<td>{{ c["status"] or "" }}</td>
+            <option value="antigo"
+                {% if request.args.get('ordem') == 'antigo' %}
+                selected
+                {% endif %}>
+                Mais antigos
+            </option>
 
-<td>{{ c["nivel"] or "" }}</td>
+        </select>
 
-<td>{{ c["data_abertura"] or "" }}</td>
+        <button type="submit">Aplicar</button>
 
-<td>{{ c["tecnico_responsavel"] or "" }}</td>
+    </form>
 
-<td>
-<a href="/resolver/{{ c['id'] }}">
-    <button>Resolver</button>
-</a>
-</td>
+    <br>
 
-<td>
-<form action="/deletar_chamado/{{ c['id'] }}" method="POST">
-    <button type="submit">Excluir</button>
-</form>
-</td>
+    <table border="1">
 
-</tr>
-{% endfor %}
+        <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Descrição</th>
+            <th>Usuário</th>
+            <th>Status</th>
+            <th>Nível</th>
+            <th>Data Abertura</th>
+            <th>Técnico</th>
+            <th>Ação</th>
+            <th>Excluir</th>
+        </tr>
 
-</table>
+        {% for c in chamados %}
+        <tr>
+
+            <td>{{ c["id"] }}</td>
+
+            <td>{{ c["titulo"] or "" }}</td>
+
+            <td>{{ c["descricao"] or "" }}</td>
+
+            <td>{{ c["usuario"] or "" }}</td>
+
+            <td>{{ c["status"] or "" }}</td>
+
+            <td>{{ c["nivel"] or "" }}</td>
+
+            <td>{{ c["data_abertura"] or "" }}</td>
+
+            <td>{{ c["tecnico_responsavel"] or "" }}</td>
+
+            <td>
+                <a href="/resolver/{{ c['id'] }}">
+                    <button>Resolver</button>
+                </a>
+            </td>
+
+            <td>
+                <form action="/deletar_chamado/{{ c['id'] }}" method="POST">
+                    <button type="submit">Excluir</button>
+                </form>
+            </td>
+
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <script>
+
+        function toggleMenu() {
+            document.getElementById("menuUsuario").classList.toggle("show");
+        }
+
+        window.addEventListener("pageshow", function(event) {
+
+            if (event.persisted) {
+                window.location.reload();
+            }
+
+        });
+
+    </script>
 
 </body>
+
 </html>
